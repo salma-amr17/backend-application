@@ -1,152 +1,131 @@
-﻿using System.Drawing;
-using System.Runtime.Intrinsics.X86;
-using System.Text;
-using System.Timers;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-
-namespace TaskCsharp3 {
+﻿namespace TaskCsharp3 {
     internal class Program {
         static void Main(string[] args) {
-
-            //  1
-            string title = "clean code";
-            string upperTitle = title.ToUpper();
-
-            Console.WriteLine(title);
-            Console.WriteLine(upperTitle);
-
+            // 1
+            // Create a one-dimensional array double[] prices with the values 25.5, 40.0, 33.75. Print
+            // the second price (index 1).
+            double[] prices = { 25.5, 40.0, 33.75 };
+            Console.WriteLine(prices[1]);
 
             // 2
-            string a = "Clean Code";
-            string b = "Clean Code";
-
-            Console.WriteLine(ReferenceEquals(a, b));
-
+            // Create a 2x2 multidimensional array int[,] shelfCopies where shelf 0 has 3, 5 copies and
+            // shelf 1 has 1, 4 copies. Print the number of copies on shelf 1, slot 0
+            int[,] shelfCopies = {
+                { 3, 5 },
+                { 1, 4 }
+            };
+            Console.WriteLine(shelfCopies[1, 0]);
 
             // 3
+            // Write a method called PrintWelcomeMessage that takes no parameters and prints
+            // "Welcome to the Library!". Call it from Main
+            PrintWelcomeMessage();
 
-            StringBuilder s = new StringBuilder();
-            s.Append("Book List ");
-            s.Append("Updated");
-
-            Console.WriteLine(s);
-
-            //  4
-
-            s.Replace("Book List ", "Library");
+            // 4
+            // Write a method PrintBookTitle(string title) that prints "Book title: " + title. Call it with
+            // "Clean Code".
+            PrintBookTitle("Clean Code");
 
             // 5
-
-            string title_ = "Clean Code";
-            int pages = 464;
-            string sentence = "Book: " + title_ + " pages : " + pages;
-            Console.WriteLine(sentence);
+            // Write a method AddBonusPages(int pages) that adds 50 to pages. Call it with a variable
+            // int pages = 400; and print pages afterward. What do you expect to see, and why?
+            int pages = 400;
+            AddBonusPages(pages);
+            Console.WriteLine(pages); // prints 400 because int is passed by value (a copy is sent)
 
             // 6
 
-            string sentence2 = $"Book: {title_}  pages : {pages}";
-            Console.WriteLine(sentence2);
+
+            // Write a method ApplyDiscount(double[] prices) that subtracts 5 from prices[0]. Call it
+            // with double[] prices = { 25.5, 40.0 }; and print prices[0] afterward. What do you expect to
+            // see, and why?
+            double[] bookPrices = { 25.5, 40.0 };
+            ApplyDiscount(bookPrices);
+            Console.WriteLine(bookPrices[0]); // prints 20.5 because arrays are reference types
 
             // 7
 
-            string sentence3 = string.Format("Book {0}  pages: {1}", title_, pages);
-            Console.WriteLine(sentence3);
+            // Rewrite the method from question 5 as AddBonusPagesByRef(ref int pages) using ref.
+            // Call it and print pages afterward. How is the result different from question 5?
+            AddBonusPagesByRef(ref pages);
+            Console.WriteLine(pages); // prints 450 now because ref changes the original variable
 
             // 8
-
-            int pages_ = 464;
-            if(pages_ > 300) Console.WriteLine("Long book");
-            else Console.WriteLine("Short book");
+            // Write a method ReplaceArray(ref double[] prices) that replaces prices entirely with a
+            // new array { 10.0, 12.5, 15.0 }. Call it with your prices array and print prices.Length
+            // afterward.
+            ReplaceArray(ref bookPrices);
+            Console.WriteLine(bookPrices.Length);
 
             // 9
 
-            int pages__ = 464;
-            bool isAvailable = true;
-            if(pages__ > 300 && isAvailable) Console.WriteLine("You can borrow this book");
+
+            // Write a method bool TryGetPrice(string title, out double price) that returns true and sets
+            // price to 25.5 if title is "Clean Code", otherwise returns false and sets price to 0. Call it
+            // and print the price if found
+            double foundPrice;
+            if (TryGetPrice("clean code", out foundPrice)) {
+                Console.WriteLine(foundPrice);
+            }
 
             // 10
-
-            string title__ = "Refactoring";
-            switch(title__) {
-                case "Clean Code":
-                    Console.WriteLine("Great Choice");
-                    break;
-
-                case "Refactoring":
-                    Console.WriteLine("Nice Pick!");
-                    break;
-
-                default:
-                    Console.WriteLine("Never heard of it");
-                    break;
-                        
-            }
-
+            // Write a method PrintBookInfo(string title, int pages = 300) where pages is optional. Call
+            // it once with only a title, and once passing both a title and pages.
+            PrintBookInfo("Clean Code");
+            PrintBookInfo("Refactoring", 450);
 
             // 11
-
-
-            string sizeLabel = pages > 300 ? "Long book" : "short book";
-
+            // Using the PrintBookInfo method from the question above, call it by naming the
+            // parameters, passing pages before title.
+            PrintBookInfo(pages: 500, title: "Design Patterns");
 
             // 12
-    
-
-            string[] books = { "Clean Code", "The Pragmatic Programmer", "Refactoring" };
-            for(int i = 0; i < books.Length; ++i) {
-                Console.WriteLine($"book {i + 1} is {books[i]}");
-            }
-
-            // 13
-
-            int cnt = 0;
-            while(cnt < books.Length) {
-                Console.WriteLine(books[cnt++]);
-            }
-
-            // 14
-
-
-            int cnt_ = 2;
-            do {
-                Console.WriteLine("Checking book...");
-
-            } while (cnt_-- > 0);
-
-
-            // 15
-            //Using the same books array, use a foreach loop to print every book title.
-            foreach(string x in books) {
-                Console.WriteLine(x);
-            }
-
-            // 16
-            
-
-            for (int i = 0; i < books.Length; ++i) {
-                if (books[i] == "Refactoring") break;
-                Console.WriteLine($"book {i + 1} is {books[i]}");
-            }
-
-
-            // 17
-    
-            for (int i = 0; i < books.Length; ++i) {
-                if (books[i] == "The Pragmatic Programmer") continue;
-                Console.WriteLine($"book {i + 1} is {books[i]}");
-            }
-
-
-            // 18
-            PrintFirstBook(books);
-
+            // Write a method PrintAllTitles(params string[] titles) that prints each title on its own line.
+            // Call it with three book titles.
+            PrintAllTitles("Clean Code", "Refactoring", "Design Patterns");
         }
 
-        public static void PrintFirstBook(string[] books) {
-            if (books.Length == 0) return;
-            for (int i = 0; i < books.Length; ++i) {
-                Console.WriteLine($"book {i + 1} is {books[i]}");
+        static void PrintWelcomeMessage() {
+            Console.WriteLine("Welcome to the Library!");
+        }
+
+        static void PrintBookTitle(string t) {
+            Console.WriteLine("Book title: " + t);
+        }
+
+        static void AddBonusPages(int pages) {
+            pages += 50;
+        }
+
+        static void ApplyDiscount(double[] p) {
+            p[0] -= 5;
+        }
+
+        static void AddBonusPagesByRef(ref int pages) {
+            pages += 50;
+        }
+
+        static void ReplaceArray(ref double[] p) {
+            p = new double[] { 10.0, 12.5, 15.0 };
+        }
+
+        static bool TryGetPrice(string title, out double price) {
+            if (title == "Clean Code") {
+                price = 25.5;
+                return true;
+            }
+            price = 0;
+            return false;
+        }
+
+        static void PrintBookInfo(string title, int pages = 300) {
+            Console.WriteLine($"Title: {title}, Pages: {pages}");
+        }
+
+        static void PrintAllTitles(params string[] titles) {
+            for (int i = 0; i < titles.Length; i++) {
+                Console.WriteLine(titles[i]);
             }
         }
-     }
+    }
 }
